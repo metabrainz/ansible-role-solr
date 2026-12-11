@@ -36,6 +36,11 @@ solr_service_enabled: true
 solr_restart_handler_state: restarted
 solr_restart_wait_retries: 30
 solr_restart_wait_delay: 1
+# SolrCloud only: after a restart, wait until all cores on the node are healthy
+# (/api/node/health?requireHealthyCores=true) instead of just until Solr answers.
+# Needed for safe rolling restarts (e.g. -e batch_size=1), so the next node is not
+# restarted while replicas of the previous one are still recovering.
+solr_restart_wait_healthy_cores: false
 
 solr_user: solr
 # solr_user_uid:
